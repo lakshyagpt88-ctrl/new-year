@@ -1,117 +1,350 @@
-HTML
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Little Letter For You</title>
+<title>Khat — For Kuchupuchu</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
-:root{--ink:#463b34;--paper:#f8efd9;--rose:#bd7180;--gold:#b58a4d}
-*{box-sizing:border-box} body{margin:0;min-height:100vh;background:#17132b;color:#fff;font-family:'DM Sans',sans-serif;display:grid;place-items:center;padding:18px;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#44305f 0,transparent 35%),radial-gradient(circle at 80% 75%,#553047 0,transparent 34%),linear-gradient(135deg,#17132b,#29203b);z-index:-2}
-.stars{position:fixed;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#e9c7a2 1px,transparent 1px);background-size:83px 83px,127px 127px;background-position:0 0,30px 45px;z-index:-1}
-.shell{width:min(100%,510px);min-height:690px;position:relative}
-.screen{display:none;min-height:690px;border-radius:25px;overflow:hidden;position:relative;box-shadow:0 28px 80px #0008}
-.screen.active{display:flex;flex-direction:column;animation:appear .55s ease}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.night{background:linear-gradient(160deg,#28203e,#55415f 55%,#d1a88b);text-align:center;align-items:center;justify-content:center;padding:38px 28px}
-.night h1{font:italic 500 clamp(2.5rem,9vw,4.2rem)/1.1 'Playfair Display',serif;margin:0 0 12px}
-.night p{color:#ead9d0;letter-spacing:.08em;font-size:.85rem}
-.moon{font-size:4rem;margin-bottom:25px;filter:drop-shadow(0 0 22px #f4d6a5)}
-.paper{background:linear-gradient(110deg,#f8efd9,#f2e4c6);color:var(--ink);padding:30px 27px 26px;min-height:690px}
-.paper:before{content:"";position:absolute;inset:12px;border:1px solid #c8b38b;pointer-events:none;border-radius:17px}
-.topline{text-align:center;text-transform:uppercase;letter-spacing:.2em;font-size:.64rem;color:#927a5c;margin:2px 0 14px}
-.lock{font-size:2.5rem;text-align:center;margin:10px 0}
-h2{font:italic 600 2.15rem 'Playfair Display',serif;text-align:center;margin:8px 0 12px}
-.sub{text-align:center;color:#8b7964;font:italic 1rem 'Playfair Display',serif;margin:0 0 23px}
-.code{display:flex;justify-content:center;gap:8px;margin:20px 0}
-.dot{width:37px;height:42px;border:1px solid #c9b58e;border-radius:9px;display:grid;place-items:center;background:#fff8e9;font-size:1.2rem}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:260px;margin:0 auto}
-.key{border:0;border-radius:50%;aspect-ratio:1;background:linear-gradient(#fff9e9,#e4d1aa);color:#594832;font-weight:700;font-size:1.05rem;box-shadow:0 3px 0 #b9a17a;cursor:pointer}
-.key:active{transform:translateY(2px);box-shadow:none}
-.hint{text-align:center;color:#927d5c;font-size:.78rem;margin-top:18px;min-height:18px}
-.primary,.choice{border:0;border-radius:999px;padding:13px 23px;background:var(--rose);color:white;font-weight:700;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 20px #9b596044}
-.primary{display:block;margin:22px auto 0}
-.letter{font:500 .98rem/1.7 'Playfair Display',serif}
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{
+  --ink:#463b34;
+  --paper:#f6ebd2;
+  --paper-dark:#e7d5b1;
+  --rose:#b64964;
+  --brass:#c79b52;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;background:#161126;color:#fff;
+  font-family:'DM Sans',sans-serif;display:grid;place-items:center;
+  padding:16px;overflow-x:hidden;position:relative;
+}
+body:before{
+  content:"";position:fixed;inset:0;
+  background:radial-gradient(circle at 18% 22%,#452c5d 0,transparent 38%),
+             radial-gradient(circle at 82% 72%,#5c2c49 0,transparent 38%),
+             linear-gradient(150deg,#141024,#281c3a);
+  z-index:-3;
+}
+#fireworks{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:20;
+}
+.shell{width:min(100%,460px);min-height:700px;position:relative;z-index:5}
+.screen{
+  display:none;min-height:700px;border-radius:24px;overflow:hidden;
+  position:relative;box-shadow:0 26px 75px #000a;
+}
+.screen.active{display:flex;flex-direction:column;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Lock Screen */
+.lock-bg{
+  background:linear-gradient(180deg,#efe2c6,#e2cfa8);
+  color:var(--ink);padding:26px 24px;align-items:center;
+}
+.padlock{font-size:2.4rem;margin-bottom:4px}
+.lock-title{font:700 1.65rem 'Playfair Display',serif;margin:0}
+.lock-sub{font-size:.82rem;color:#7d684c;margin:4px 0 14px}
+.tag{
+  background:#d6be96;color:#4e3c28;padding:12px 18px;border-radius:8px;
+  border:1px dashed #8d6e47;text-align:center;width:100%;max-width:320px;
+  font-family:'Caveat',cursive;font-size:1.25rem;line-height:1.2;
+  box-shadow:0 6px 14px #0002;margin-bottom:14px;
+}
+.code-row{display:flex;gap:10px;margin-bottom:16px}
+.slot{
+  width:46px;height:50px;border-radius:10px;background:#fff9ec;
+  border:1.5px solid #b59666;display:grid;place-items:center;
+  font-size:1.35rem;font-weight:700;color:#4a3723;
+}
+.keypad{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  width:100%;max-width:270px;
+}
+.btn-key{
+  aspect-ratio:1;border-radius:50%;border:2px solid #9e773e;
+  background:radial-gradient(circle at 30% 30%,#f5dfa9,#b78944);
+  color:#3c2a14;font-size:1.2rem;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 0 #775525;
+}
+.btn-key:active{transform:translateY(3px);box-shadow:0 1px 0 #775525}
+.hint{min-height:20px;margin-top:14px;font-size:.82rem;color:#8c3b4c;text-align:center}
+
+/* Envelope Opening Screen */
+.env-stage{
+  background:linear-gradient(170deg,#231936,#452a4c 60%,#b98878);
+  align-items:center;justify-content:center;padding:28px;text-align:center;
+}
+.envelope-wrap{
+  position:relative;width:310px;height:215px;margin:26px auto;
+  perspective:900px;cursor:pointer;
+}
+.env-back{
+  position:absolute;inset:0;background:#d9b59c;border-radius:12px;
+  box-shadow:0 18px 40px #0007;
+}
+.env-card{
+  position:absolute;left:14px;right:14px;bottom:10px;height:175px;
+  background:#fff8ea;color:#493344;border-radius:8px;padding:16px;
+  font-family:'Caveat',cursive;font-size:1.45rem;text-align:left;
+  box-shadow:0 6px 18px #0003;
+  transition:transform .9s cubic-bezier(.22,1,.36,1);
+  z-index:2;
+}
+.env-front{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  clip-path:polygon(0 38%,50% 72%,100% 38%,100% 100%,0 100%);
+  background:linear-gradient(180deg,#e7c7ae,#cfa386);border-radius:12px;
+}
+.env-flap{
+  position:absolute;left:0;right:0;top:0;height:125px;z-index:4;
+  transform-origin:top center;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(180deg,#ecd0b9,#d7ac8e);
+  transition:transform .7s ease;
+}
+.envelope-wrap.open .env-flap{transform:rotateX(175deg);z-index:1}
+.envelope-wrap.open .env-card{transform:translateY(-95px);z-index:5}
+
+/* Paper Letter & Screens */
+.paper{
+  background:linear-gradient(120deg,var(--paper),var(--paper-dark));
+  color:var(--ink);padding:28px 24px 24px;
+}
+.paper:before{
+  content:"";position:absolute;inset:11px;border:1px solid #c3ad84;
+  border-radius:16px;pointer-events:none;
+}
+.topline{
+  text-align:center;text-transform:uppercase;letter-spacing:.18em;
+  font-size:.64rem;color:#8e7556;margin-bottom:8px;
+}
+.date{text-align:right;font-size:.76rem;color:#8c7468;margin:0 0 6px}
+h2{font:italic 600 1.85rem 'Playfair Display',serif;text-align:center;margin:4px 0 14px;color:#8f3554}
+.letter{font:500 .98rem/1.72 'Playfair Display',serif}
 .letter p{margin:0 0 12px}
-.date{text-align:right;font-size:.76rem;color:#927a5c;font-family:'DM Sans',sans-serif;letter-spacing:.05em;margin-bottom:6px !important}
-.salute{text-align:right;font:italic 1.15rem 'Playfair Display',serif;color:#956d54;margin-top:18px}
-.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.photo{min-height:125px;background:#e6d6b8;border:7px solid #fffaf0;box-shadow:0 4px 12px #5a483022;display:flex;align-items:center;justify-content:center;text-align:center;color:#8e795e;font-size:.76rem;overflow:hidden;transform:rotate(-2deg)}
-.photo:nth-child(2){transform:rotate(2deg)}.photo:nth-child(3){transform:rotate(1deg)}.photo:nth-child(4){transform:rotate(-1deg)}
-.photo img{width:100%;height:100%;min-height:125px;object-fit:cover}
-.question{text-align:center;font:italic 1.7rem 'Playfair Display',serif;margin:22px 0 16px}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.choice{min-width:105px}.choice.alt{background:#fffaf0;color:#7e6a56;border:1px solid #d6c3a0;box-shadow:none}
-.result{text-align:center;font:italic 1.5rem 'Playfair Display',serif;padding:45px 10px}
-.small{font-size:.76rem;text-align:center;color:#9a8669;margin-top:auto;padding-top:20px}
-.edit-note{font-size:.7rem;color:#9b886e;text-align:center;margin-top:14px}
-a{color:inherit}
-@media(max-width:420px){.shell,.screen{min-height:650px}.paper{padding:26px 23px}.letter{font-size:.94rem;line-height:1.65}}
+.salute{text-align:right;font:italic 1.15rem 'Playfair Display',serif;color:#8f3554;margin-top:14px}
+
+.primary,.choice{
+  border:0;border-radius:999px;padding:12px 22px;background:var(--rose);
+  color:#fff;font-weight:700;cursor:pointer;box-shadow:0 8px 20px #8f355444;
+}
+.primary{display:block;margin:18px auto 0}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.photo{
+  min-height:132px;background:#e6d6b8;border:7px solid #fffaf0;
+  box-shadow:0 5px 14px #0002;display:grid;place-items:center;
+  color:#8a7357;font-size:.78rem;overflow:hidden;
+}
+.photo img{width:100%;height:100%;object-fit:cover}
+.question{text-align:center;font:italic 1.6rem 'Playfair Display',serif;margin:26px 0 18px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative}
+.choice.alt{background:#fffaf0;color:#6c5848;border:1px solid #cbb793;box-shadow:none}
+.night-end{
+  background:linear-gradient(160deg,#231838,#523659 55%,#cf9d87);
+  text-align:center;align-items:center;justify-content:center;padding:34px 24px;
+}
+.night-end h1{font:italic 600 2.7rem/1.1 'Playfair Display',serif;margin:0 0 10px}
+.stamp{
+  display:inline-block;margin-top:16px;padding:8px 18px;
+  border:2px solid #ffd5e0;border-radius:8px;transform:rotate(-4deg);
+  font-weight:700;letter-spacing:.08em;font-size:.85rem;
+}
 </style>
 </head>
-<body><div class="stars"></div><main class="shell">
-<section class="screen night active" id="intro">
-<div class="moon">☾</div><h1>Before the year<br>ends...</h1><p>I made a little something for you</p>
-<button class="primary" onclick="show('lock')">Open your letter ✦</button>
-</section>
-<section class="screen paper" id="lock">
-<div class="topline">A little surprise, sealed with love</div><div class="lock">🔒</div>
-<h2>This is sealed</h2><p class="sub">Enter the special date to unlock it ✨</p>
-<div class="code" id="code"><span class="dot">_</span><span class="dot">_</span><span class="dot">_</span><span class="dot">_</span></div>
-<div class="keys">
-<button class="key" onclick="digit('1')">1</button><button class="key" onclick="digit('2')">2</button><button class="key" onclick="digit('3')">3</button>
-<button class="key" onclick="digit('4')">4</button><button class="key" onclick="digit('5')">5</button><button class="key" onclick="digit('6')">6</button>
-<button class="key" onclick="digit('7')">7</button><button class="key" onclick="digit('8')">8</button><button class="key" onclick="digit('9')">9</button>
-<button class="key" onclick="clearCode()">⌫</button><button class="key" onclick="digit('0')">0</button><button class="key" onclick="unlock()">↵</button>
-</div><div class="hint" id="hint">Hint: a date that means something to us</div>
-<div class="small">Passcode: 0707</div>
-</section>
+<body>
+<canvas id="fireworks"></canvas>
 
-<section class="screen paper" id="letter">
-<div class="topline">A note for someone special</div>
-<p class="date">31 December 2026</p>
-<h2>To My Favourite Person ❤️</h2>
-<div class="letter">
-<p>Dear Kuchupuchu,</p>
-<p>As this year comes to an end, I just wanted to take a moment to tell you how special you are to me.</p>
-<p>Some people enter our lives and make ordinary moments feel extraordinary. You are one of those people for me.</p>
-<p>From our silly conversations to the little memories we have created, every moment has a special place in my heart.</p>
-<p>I don't know what the coming year has planned for us, but I hope it brings us more laughter, adventures, unexpected moments and beautiful memories.</p>
-<p>Thank you for being a part of my journey. Here's to more memories together in 2027. ❤️</p>
-</div>
-<div class="salute">With lots of love,<br>Lakshya ❤️</div>
-<button class="primary" onclick="show('memories')">A few little memories →</button>
-</section>
+<main class="shell">
+  <!-- 1. Lock Screen -->
+  <section class="screen lock-bg active" id="lock">
+    <div class="padlock">🔒</div>
+    <h1 class="lock-title">This khat is sealed</h1>
+    <p class="lock-sub">4 numbers open it. The tag has a clue 👇</p>
+    <div class="tag">CLUE<br>our special date (MM/DD)</div>
+    <div class="code-row" id="slots">
+      <div class="slot">_</div><div class="slot">_</div><div class="slot">_</div><div class="slot">_</div>
+    </div>
+    <div class="keypad">
+      <button class="btn-key" onclick="press('1')">1</button>
+      <button class="btn-key" onclick="press('2')">2</button>
+      <button class="btn-key" onclick="press('3')">3</button>
+      <button class="btn-key" onclick="press('4')">4</button>
+      <button class="btn-key" onclick="press('5')">5</button>
+      <button class="btn-key" onclick="press('6')">6</button>
+      <button class="btn-key" onclick="press('7')">7</button>
+      <button class="btn-key" onclick="press('8')">8</button>
+      <button class="btn-key" onclick="press('9')">9</button>
+      <button class="btn-key" onclick="clr()">⌫</button>
+      <button class="btn-key" onclick="press('0')">0</button>
+      <button class="btn-key" onclick="checkCode()">↵</button>
+    </div>
+    <div class="hint" id="hint">Passcode: 0707</div>
+  </section>
 
-<section class="screen paper" id="memories">
-<div class="topline">The moments I kept with this note</div><h2>Our little memories</h2>
-<div class="photo-grid">
-<div class="photo"><img src="photo1.jpg" onerror="this.remove();this.parentElement.textContent='Add photo 1'"></div>
-<div class="photo"><img src="photo2.jpg" onerror="this.remove();this.parentElement.textContent='Add photo 2'"></div>
-<div class="photo"><img src="photo3.jpg" onerror="this.remove();this.parentElement.textContent='Add photo 3'"></div>
-<div class="photo"><img src="photo4.jpg" onerror="this.remove();this.parentElement.textContent='Add photo 4'"></div>
-</div>
-<p class="sub">Some moments deserve a place to stay.</p>
-<button class="primary" onclick="show('question')">One last thing…</button>
-<div class="edit-note">Replace photo1.jpg–photo4.jpg with your own pictures.</div>
-</section>
-<section class="screen paper" id="question">
-<div class="topline">Before we step into 2027</div><h2>One little question…</h2>
-<div class="question">Will you make more memories with me in 2027? ♡</div>
-<div class="actions"><button class="choice" onclick="answer(true)">Yes!! ♡</button><button class="choice alt" onclick="answer(false)">Maybe…</button></div>
-<div class="hint" id="answer"></div><div class="small">Wishing you a beautiful New Year ✨</div>
-</section>
-<section class="screen night" id="end"><div class="moon">✧</div><h1>Happy New Year<br>2027</h1><p>Here's to more laughter, memories and magic.</p><div class="result" id="result">Sending you a big hug ♡</div><button class="primary" onclick="show('intro')">Read it again ↺</button></section>
+  <!-- 2. Envelope Opening Animation -->
+  <section class="screen env-stage" id="envelopeScreen">
+    <div class="topline" style="color:#f3d8d9">Tap the envelope to open</div>
+    <div class="envelope-wrap" id="envWrap" onclick="openEnvelope()">
+      <div class="env-back"></div>
+      <div class="env-card">Dear Kuchupuchu,<br>Tap to read your letter…</div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+    </div>
+    <button class="primary" onclick="openEnvelope()">Open Letter ✉️</button>
+  </section>
+
+  <!-- 3. Paper Letter -->
+  <section class="screen paper" id="letter">
+    <div class="topline">A note for someone special</div>
+    <p class="date">31 December 2026</p>
+    <h2>To My Favourite Person ❤️</h2>
+    <div class="letter">
+      <p>Dear Kuchupuchu,</p>
+      <p>As this year comes to an end, I just wanted to take a moment to tell you how special you are to me.</p>
+      <p>Some people enter our lives and make ordinary moments feel extraordinary. You are one of those people for me.</p>
+      <p>From our silly conversations to the little memories we have created, every moment has a special place in my heart.</p>
+      <p>I don't know what the coming year has planned for us, but I hope it brings us more laughter, adventures, unexpected moments and beautiful memories.</p>
+      <p>Thank you for being a part of my journey. Here's to more memories together in 2027. ❤️</p>
+    </div>
+    <div class="salute">With lots of love,<br>Lakshya ❤️</div>
+    <button class="primary" onclick="show('memories')">Our little memories →</button>
+  </section>
+
+  <!-- 4. Polaroid Memories -->
+  <section class="screen paper" id="memories">
+    <div class="topline">Little things I remember</div>
+    <h2>Our little memories</h2>
+    <div class="photo-grid">
+      <div class="photo"><img src="photo1.jpg" onerror="this.remove();this.parentElement.textContent='Add photo1.jpg'"></div>
+      <div class="photo"><img src="photo2.jpg" onerror="this.remove();this.parentElement.textContent='Add photo2.jpg'"></div>
+      <div class="photo"><img src="photo3.jpg" onerror="this.remove();this.parentElement.textContent='Add photo3.jpg'"></div>
+      <div class="photo"><img src="photo4.jpg" onerror="this.remove();this.parentElement.textContent='Add photo4.jpg'"></div>
+    </div>
+    <button class="primary" onclick="show('question')">One last question →</button>
+  </section>
+
+  <!-- 5. P.S. Question -->
+  <section class="screen paper" id="question">
+    <div class="topline">P.S.</div>
+    <h2>Before 2027…</h2>
+    <div class="question">Will you still be with me in 2027? ♡</div>
+    <div class="actions">
+      <button class="choice" onclick="sayYes()">Yes ♡</button>
+      <button class="choice alt" id="noBtn" onclick="sayNo()">No</button>
+    </div>
+    <div class="hint" id="noMsg"></div>
+  </section>
+
+  <!-- 6. Finale -->
+  <section class="screen night-end" id="end">
+    <h1>Happy New Year<br>2027</h1>
+    <p>Yay! Here’s to more laughter, adventures, and us.</p>
+    <div class="stamp">PROMISE STAMPED • 2027</div>
+    <button class="primary" onclick="launchSideFireworks()">More Fireworks 🎆</button>
+  </section>
 </main>
+
 <script>
-const PASSCODE='0707'; // Change this to your special 4-digit date.
-let entered='';
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function renderCode(){document.querySelectorAll('.dot').forEach((d,i)=>d.textContent=entered[i]||'_')}
-function digit(n){if(entered.length<4){entered+=n;renderCode()}if(entered.length===4)unlock()}
-function clearCode(){entered=entered.slice(0,-1);renderCode();document.getElementById('hint').textContent='Hint: a date that means something to you'}
-function unlock(){if(entered===PASSCODE){show('letter')}else{document.getElementById('hint').textContent='Not quite — try the special date again 💌';entered='';renderCode()}}
-function answer(yes){document.getElementById('result').textContent=yes?'Yay! I’m already looking forward to it. ♡':'No pressure — I’m still wishing you the loveliest year. ♡';show('end')}
-</script></body></html>
+const PASSCODE = '0707'; // Change this to your 4-digit code
+let code = '';
+let opened = false;
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function renderSlots() {
+  document.querySelectorAll('.slot').forEach((el, i) => el.textContent = code[i] || '_');
+}
+function press(d) {
+  if (code.length < 4) { code += d; renderSlots(); }
+  if (code.length === 4) checkCode();
+}
+function clr() {
+  code = code.slice(0, -1);
+  renderSlots();
+  document.getElementById('hint').textContent = '';
+}
+function checkCode() {
+  if (code === PASSCODE) {
+    launchSideFireworks();
+    show('envelopeScreen');
+  } else {
+    document.getElementById('hint').textContent = 'Not quite — try again 💌';
+    code = '';
+    renderSlots();
+  }
+}
+function openEnvelope() {
+  if (opened) return;
+  opened = true;
+  document.getElementById('envWrap').classList.add('open');
+  launchSideFireworks();
+  setTimeout(() => { show('letter'); opened = false; }, 950);
+}
+function sayNo() {
+  const btn = document.getElementById('noBtn');
+  btn.style.transform = `translate(${(Math.random()-.5)*110}px, ${(Math.random()-.5)*40}px)`;
+  document.getElementById('noMsg').textContent = 'noooo… why no? go back 😭';
+}
+function sayYes() {
+  show('end');
+  launchSideFireworks();
+  setTimeout(launchSideFireworks, 550);
+  setTimeout(launchSideFireworks, 1100);
+}
+
+/* Left & Right Fireworks Canvas */
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+addEventListener('resize', resize); resize();
+
+function spawnBurst(x, y) {
+  const colors = ['#ff6b8b','#ffd166','#f7a8b8','#c77dff','#fff3b0','#72efdd'];
+  for (let i = 0; i < 42; i++) {
+    const angle = (Math.PI * 2 * i) / 42 + (Math.random() - .5) * .2;
+    const speed = 2.2 + Math.random() * 5.2;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 1.2,
+      alpha: 1,
+      decay: .014 + Math.random() * .014,
+      color: colors[i % colors.length],
+      size: 2 + Math.random() * 2.5
+    });
+  }
+}
+function launchSideFireworks() {
+  const w = canvas.width, h = canvas.height;
+  // Left side bursts
+  spawnBurst(Math.max(40, w * 0.12), h * 0.28);
+  spawnBurst(Math.max(50, w * 0.18), h * 0.48);
+  // Right side bursts
+  spawnBurst(Math.min(w - 40, w * 0.88), h * 0.28);
+  spawnBurst(Math.min(w - 50, w * 0.82), h * 0.48);
+}
+(function tick() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles = particles.filter(p => p.alpha > 0.02);
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.07; // gravity
+    p.alpha -= p.decay;
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
