@@ -68,7 +68,7 @@ a{color:inherit}
 </section>
 <section class="screen paper" id="letter">
 <div class="topline">A note for someone special</div>
-<h2>Dear Kuchupuchu, ♡</h2>
+<h2>Dear Dahiya , ♡</h2>
 <div class="letter">
 <p>I don't think I ever told you how much the little things mean to me.</p>
 <p>Thank you for every late-night conversation, every laugh, and all the moments that became special without even trying.</p>
@@ -99,12 +99,12 @@ a{color:inherit}
 <section class="screen night" id="end"><div class="moon">✧</div><h1>Happy New Year<br>2027</h1><p>Here's to more laughter, memories and magic.</p><div class="result" id="result">Sending you a big hug ♡</div><button class="primary" onclick="show('intro')">Read it again ↺</button></section>
 </main>
 <script>
-const PASSCODE='1231'; // Change this to your special 4-digit date.
+const PASSCODE='0707'; // Change this to your special 4-digit date.
 let entered='';
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
 function renderCode(){document.querySelectorAll('.dot').forEach((d,i)=>d.textContent=entered[i]||'_')}
 function digit(n){if(entered.length<4){entered+=n;renderCode()}if(entered.length===4)unlock()}
-function clearCode(){entered=entered.slice(0,-1);renderCode();document.getElementById('hint').textContent='Hint: a date that means something to us'}
+function clearCode(){entered=entered.slice(0,-1);renderCode();document.getElementById('hint').textContent='Hint: a date that means something to you'}
 function unlock(){if(entered===PASSCODE){show('letter')}else{document.getElementById('hint').textContent='Not quite — try the special date again 💌';entered='';renderCode()}}
 function answer(yes){document.getElementById('result').textContent=yes?'Yay! I’m already looking forward to it. ♡':'No pressure — I’m still wishing you the loveliest year. ♡';show('end')}
 </script></body></html>
